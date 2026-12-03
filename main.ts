@@ -2,8 +2,11 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
+// The laptop spends its final percent on one petty act: dying in the
+// middle of the user's most passive-aggressive email opener. The line
+// ends on the cut-off word itself, so the sentence dies with the battery.
 const LINE =
-  "I timed my 1% battery death for the moment you finally sat down to work.";
+  "My last 1% is for dying mid-sentence, right after 'per my last em—'";
 
 // Default output is the competition path; OUTPUT_PATH exists only so the
 // entry can be verified locally without touching /output.
