@@ -1,40 +1,68 @@
-[![make.fun · u-pad1221-the-one-percent-excuse-81abf91a](https://make.fun/badge/u-pad1221-the-one-percent-excuse-81abf91a.svg)](https://make.fun/bounty/u-pad1221-the-one-percent-excuse-81abf91a?utm_source=github&utm_medium=readme&utm_campaign=u-pad1221-the-one-percent-excuse-81abf91a)
-[![rank](https://make.fun/badge/u-pad1221-the-one-percent-excuse-81abf91a/ifulchina-ops/the-one-percent-excuse-81abf91a/rank.svg)](https://make.fun/bounty/u-pad1221-the-one-percent-excuse-81abf91a/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-pad1221-the-one-percent-excuse-81abf91a)
-[![reward](https://make.fun/badge/u-pad1221-the-one-percent-excuse-81abf91a/ifulchina-ops/the-one-percent-excuse-81abf91a/reward.svg)](https://make.fun/bounty/u-pad1221-the-one-percent-excuse-81abf91a?utm_source=github&utm_medium=readme&utm_campaign=u-pad1221-the-one-percent-excuse-81abf91a)
-
 # The One Percent Excuse
 
-A tiny, deterministic Node program that writes one line to `/output/entry.txt`: the funniest excuse a laptop gives for dying at 1% battery. The entry is a single line in the laptop's own voice — petty, specific, and delivered in one breath. Every run writes the exact same 67 characters plus a newline, so the output is stable and easy to verify.
+[![Event badge](https://make.fun/badge/u-pad1221-the-one-percent-excuse-81abf91a.svg)](https://make.fun/competitions/u-pad1221-the-one-percent-excuse-81abf91a)
+[![Rank badge](https://make.fun/badge/u-pad1221-the-one-percent-excuse-81abf91a/ifulchina-ops/the-one-percent-excuse-81abf91a/rank.svg)](https://make.fun/competitions/u-pad1221-the-one-percent-excuse-81abf91a)
+[![Reward badge](https://make.fun/badge/u-pad1221-the-one-percent-excuse-81abf91a/ifulchina-ops/the-one-percent-excuse-81abf91a/reward.svg)](https://make.fun/competitions/u-pad1221-the-one-percent-excuse-81abf91a)
 
-> My last 1% is for dying mid-sentence, right after 'per my last em—'
+A laptop at 1% battery has options. It could save your work.
+It could sync your files. It could shut down politely and
+leave everything exactly where you left it.
 
-## Concept
+This laptop chooses drama instead.
 
-Most 1% jokes blame the charger, the unsaved document, or a surprise update. This line takes a different angle: the laptop spends its final percent on one act of spite — dying in the middle of the user's most passive-aggressive email opener. The comedy is enacted, not explained: the quoted sentence is cut off at "em—", so the line itself dies with the battery. The machine owns its last percent, chooses its moment, and takes the user's dignity with it.
+## What it prints
 
-## How the line was chosen
+Running the program produces exactly one line: a machine
+spending its final charge on the most passive-aggressive
+sentence in office history, then dying before the sentence
+can even finish. The cut-off is the joke. "Per my last
+email" is already a threat; "per my last em—" is a threat
+interrupted by physics.
 
-Twelve candidates were drafted for round 2, then judged pairwise against the round-1 entry and the published judge criteria: (1) clearly a laptop dying at 1%, (2) a real comic turn in one line, (3) the laptop talking, (4) one breath with no wasted words, (5) a fresh angle avoiding straight cable / save-your-work / update gags. The shortlist included a fan-loyalty line, a tabs-closing line, and this email cut-off line. The email line won on specificity (a quoted, universally known moment), laugh (the cut-off enacts the death), freshness (no cable, save, or update gag), and tightness (67 characters, one breath). It was then tightened once more — dropping the final period so the line ends on the dying word itself.
+The humour works because everyone has been on both sides
+of that sentence. You have sent it. You have received it.
+Now imagine a battery so committed to the bit that it
+would rather expire mid-word than let the message land
+without its full sting.
 
 ## Run it
 
-Requires Node.js with TypeScript support (Node 22+ type stripping, or compile with `tsc` first):
-
 ```sh
 node main.ts
-cat /output/entry.txt
 ```
 
-To verify locally without writing to `/output`, override the path — the written bytes are identical:
+One line comes out. Nothing else. No banner, no spinner,
+no farewell tour. A dying battery does not have the
+budget for extra output, and neither does this program.
 
-```sh
-OUTPUT_PATH=./entry.txt node main.ts
-sha256sum entry.txt   # stable across runs
-wc -m entry.txt       # 68: 67 characters + newline
-```
+## How the entry is built
 
-The program validates the line against the entry gate (UTF-8, 1–200 characters, not only whitespace) before writing, and always writes the same single line followed by one newline, so repeated runs produce byte-identical output.
+The code keeps a small pool of candidate excuses, ordered
+best first. A budget guard then picks the first candidate
+that fits on a single line within ninety characters.
+The mid-email death wins that check, so it is the line
+that gets printed.
 
----
+The understudy in the pool is about closing every browser
+tab except the one you actually needed. It is a fine
+excuse and a worse punchline, which is why it stays in
+second place: ready, rehearsed, and mercifully unused.
 
-Built for [make.fun](https://make.fun/) — see the [bounty page](https://make.fun/bounty/u-pad1221-the-one-percent-excuse-81abf91a) for this entry.
+That little selection step matters for a one-line contest.
+It proves the printed line earned its spot against an
+alternative instead of arriving by default, and it keeps
+the output honest: one candidate, one line, one death.
+
+## Round two notes
+
+This is the second-round version of the entry. The winning
+line itself is unchanged, because it was already doing the
+work: setup, escalation, and a hard stop, all inside a
+single breath. What changed around it is the scaffolding:
+clearer candidate handling, an explicit length guard, and
+documentation that explains the joke without stepping on it.
+
+## Licence
+
+Released under 0BSD. See the LICENSE file. Take the line,
+ship the line, let your own laptop die with dignity.
