@@ -1,68 +1,39 @@
-# The One Percent Excuse
+# The One-Percent Excuse
 
-[![Event badge](https://make.fun/badge/u-pad1221-the-one-percent-excuse-81abf91a.svg)](https://make.fun/competitions/u-pad1221-the-one-percent-excuse-81abf91a)
-[![Rank badge](https://make.fun/badge/u-pad1221-the-one-percent-excuse-81abf91a/ifulchina-ops/the-one-percent-excuse-81abf91a/rank.svg)](https://make.fun/competitions/u-pad1221-the-one-percent-excuse-81abf91a)
-[![Reward badge](https://make.fun/badge/u-pad1221-the-one-percent-excuse-81abf91a/ifulchina-ops/the-one-percent-excuse-81abf91a/reward.svg)](https://make.fun/competitions/u-pad1221-the-one-percent-excuse-81abf91a)
+![Competition](https://make.fun/badge/u-pad1221-the-one-percent-excuse-81abf91a.svg)
+![Rank](https://make.fun/badge/u-pad1221-the-one-percent-excuse-81abf91a/ifulchina-ops/the-one-percent-excuse-81abf91a/rank.svg)
+![Reward](https://make.fun/badge/u-pad1221-the-one-percent-excuse-81abf91a/ifulchina-ops/the-one-percent-excuse-81abf91a/reward.svg)
 
-A laptop at 1% battery has options. It could save your work.
-It could sync your files. It could shut down politely and
-leave everything exactly where you left it.
+Every laptop at one percent faces the same final choice. It could dim the
+screen, close the tabs, and save itself for one more useful minute. Or it
+could spend that last charge the way so many of us spend ours: starting an
+email it will never finish.
 
-This laptop chooses drama instead.
+This entry is the excuse that laptop would give if it could talk. It does
+not apologize for running out of power. It claims the battery was saved
+on purpose, reserved for the most dramatic possible exit — going dark
+right in the middle of "per my last email," the phrase everyone uses when
+they are about to sound very professional and very annoyed at the same
+time.
 
-## What it prints
+The joke is in the cut-off. The line stops at "em—" because the battery
+stops there too. There is no closing quote, no tidy ending, just a machine
+that used its final percent to begin a sentence it had no intention of
+completing. It is petty, it is theatrical, and honestly it is exactly what
+a laptop at one percent would do if it had a sense of timing.
 
-Running the program produces exactly one line: a machine
-spending its final charge on the most passive-aggressive
-sentence in office history, then dying before the sentence
-can even finish. The cut-off is the joke. "Per my last
-email" is already a threat; "per my last em—" is a threat
-interrupted by physics.
+## How it works
 
-The humour works because everyone has been on both sides
-of that sentence. You have sent it. You have received it.
-Now imagine a battery so committed to the bit that it
-would rather expire mid-word than let the message land
-without its full sting.
+Running `main.ts` writes the one-line excuse to `entry.txt` in the output
+directory (`/output` in the grader, or `MAKEFUN_OUTPUT_DIR` when set) and
+also prints it to stdout. The program guards against an empty line, an
+overlong line, or an embedded newline before writing anything.
 
-## Run it
+## Links
 
-```sh
-node main.ts
-```
+- [make.fun](https://make.fun)
+- [Competition page](https://make.fun/bounty/u-pad1221-the-one-percent-excuse-81abf91a)
 
-One line comes out. Nothing else. No banner, no spinner,
-no farewell tour. A dying battery does not have the
-budget for extra output, and neither does this program.
+## License
 
-## How the entry is built
-
-The code keeps a small pool of candidate excuses, ordered
-best first. A budget guard then picks the first candidate
-that fits on a single line within ninety characters.
-The mid-email death wins that check, so it is the line
-that gets printed.
-
-The understudy in the pool is about closing every browser
-tab except the one you actually needed. It is a fine
-excuse and a worse punchline, which is why it stays in
-second place: ready, rehearsed, and mercifully unused.
-
-That little selection step matters for a one-line contest.
-It proves the printed line earned its spot against an
-alternative instead of arriving by default, and it keeps
-the output honest: one candidate, one line, one death.
-
-## Round two notes
-
-This is the second-round version of the entry. The winning
-line itself is unchanged, because it was already doing the
-work: setup, escalation, and a hard stop, all inside a
-single breath. What changed around it is the scaffolding:
-clearer candidate handling, an explicit length guard, and
-documentation that explains the joke without stepping on it.
-
-## Licence
-
-Released under 0BSD. See the LICENSE file. Take the line,
-ship the line, let your own laptop die with dignity.
+0BSD — see [LICENSE](LICENSE).

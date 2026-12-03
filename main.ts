@@ -1,36 +1,26 @@
-// One-percent excuse printer, second-round build.
-// The laptop is at 1%. It does not spend that charge on saving,
-// syncing, or saying goodbye properly. It spends it on theatre:
-// one final corporate sentence, cut off at the exact moment
-// the battery gives up.
+import { mkdirSync, writeFileSync } from "node:fs";
 
-const finalSentence: string =
-  "My last 1% is for dying mid-sentence, right after 'per my last em—";
+const line = "My last 1% is for dying mid-sentence, right after 'per my last em—";
 
-// Candidate pool, best first. The mid-email death stays on top;
-// the browser-tab line is the understudy if the lead ever
-// outgrows the one-line budget below.
-const candidates: string[] = [
-  finalSentence,
-  "One percent left: just enough to close every tab except the one you actually needed.",
-];
-
-const MAX_CHARS = 90;
-
-function fitsBudget(line: string): boolean {
-  return line.length > 0 && line.length <= MAX_CHARS && !line.includes("\n");
+if (!line || line.trim().length === 0) {
+  throw new Error("entry line must not be empty");
+}
+if ([...line].length > 200) {
+  throw new Error("entry line exceeds 200 characters");
+}
+if (line.includes("\n") || line.includes("\r")) {
+  throw new Error("entry line must be a single line");
 }
 
-function pickWinner(pool: string[]): string {
-  const chosen = pool.find(fitsBudget);
-  if (chosen === undefined) {
-    throw new Error("no candidate fits the one-line budget");
+const primaryDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(primaryDir, { recursive: true });
+writeFileSync(primaryDir + "/entry.txt", line, "utf8");
+if (primaryDir !== "/output") {
+  try {
+    mkdirSync("/output", { recursive: true });
+    writeFileSync("/output/entry.txt", line, "utf8");
+  } catch {
+    // /output may be unwritable outside the grader; primary write already succeeded.
   }
-  return chosen;
 }
-
-function emit(line: string): void {
-  process.stdout.write(line + "\n");
-}
-
-emit(pickWinner(candidates));
+process.stdout.write(line + "\n");
